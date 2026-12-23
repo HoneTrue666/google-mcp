@@ -1,0 +1,19 @@
+name: Feature request
+description: Suggest a new Google API capability or improvement
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like Google MCP to do?
+    validations:
+      required: true
+  - type: input
+    id: api
+    attributes:
+      label: Google API / product (optional)
+      placeholder: e.g. Google Docs, Slides, Google Business Profile
+  - type: textarea
+    id: usecase
+    attributes:
+      label: Your use case

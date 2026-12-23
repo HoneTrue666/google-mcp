@@ -1,0 +1,27 @@
+name: Bug report
+description: Report a problem with the Google MCP service
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Do not include your `gmp_...` authorization code or Google tokens."
+  - type: input
+    id: tool
+    attributes:
+      label: Tool name or page
+      placeholder: e.g. sheets_update_values, or member center checkout
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Describe the error message and what you expected to happen.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: false
