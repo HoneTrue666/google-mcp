@@ -77,6 +77,62 @@ openclaw mcp add google-mcp   --url https://honetrue.top/mcp   --transport strea
 
 更多客户端接入说明：[docs/quickstart.md](docs/quickstart.md)
 
+
+## 真实使用场景：装上就能这么用
+
+接入 Google MCP 后，你只需要用大白话和你的 Agent 说话。下面这些提示词可以直接复制：
+
+### SEO 分析：把 Search Console 数据变成行动清单
+```text
+拉取 Search Console 里 example.com 最近 28 天的数据，找出曝光量超过 1000 但 CTR 低于 2% 的页面，
+结合 GA4 里这些落地页的会话数和跳出率，按影响大小给我 5 条优先修改建议。
+```
+
+### GA4 诊断：流量掉了是因为什么？
+```text
+对比 GA4 媒体资源 123456789 最近 7 天和前 7 天的渠道、落地页数据，哪些页面会话下降最多？
+这些页面最近发生了什么变化？
+```
+
+### Google Ads 优化：砍掉浪费的预算
+```text
+查询我的 Google Ads 账户（customer 123-456-7890）最近 14 天花费超过 500 元的广告系列，
+找出点击超过 20 次但零转化的搜索词，暂停表现最差的广告组，并草拟 20 个要添加的否定关键词。
+```
+
+### Google Ads 投放：从选词到广告文案
+```text
+围绕 "custom table bases" 生成美国区的关键词建议，拉取历史搜索量、竞争度和建议出价，
+再给我一套广告系列结构方案：广告系列、广告组、关键词和 3 条自适应搜索广告。
+```
+
+### YouTube 运营：上传、设置封面、回复评论
+```text
+把 product-demo.mp4 上传到我的 YouTube 频道，标题 "How to choose a custom table base"，
+补上描述和标签，设置封面图，然后回复最近 7 天没回复的评论。
+```
+
+### Google Sheets：把周报写回表格
+```text
+读取表格 1AbCdEf... 的 Sheet1!A1:F50 区域，计算环比变化，把简短分析写到 H 列，
+并在表格末尾追加本周的汇总行。
+```
+
+### GTM 检查：修改后发布
+```text
+列出我 GTM 账号下所有容器，找到容器 1234567 里那些全站触发但带有 "Conversion" 触发器的标签，
+统一重命名，然后用 "SEO fixes" 工作区发布，并给我一份预览摘要。
+```
+
+### 一句话出周报：SEO + 广告看板
+```text
+帮我做一份本周 SEO + Google Ads 周报：同一个 7 天内 GSC 的点击量和热门查询、GA4 各渠道会话数、
+Google Ads 花费、CPC 和转化数。保存成一个新的 Google Sheet 并把链接发我。
+```
+
+以上提示词都是自然语言，Agent 会自动选择合适的工具（gsc_query、ga4_run_report、google_ads_query、
+youtube_upload_video、sheets_update_values、gtm_list_tags……）完成任务，不用切后台、导表格、写脚本。
+
 ## 价格
 
 | 方案 | 价格 | 说明 |

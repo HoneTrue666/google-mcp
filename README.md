@@ -77,6 +77,69 @@ openclaw mcp add google-mcp   --url https://honetrue.top/mcp   --transport strea
 
 See [docs/quickstart.md](docs/quickstart.md) for more clients and examples.
 
+
+## Real-world prompts (see Google MCP in action)
+
+Once the server is connected, just talk to your agent in plain language. Here are real prompts you can copy:
+
+### SEO: turn Search Console data into an action plan
+```text
+Pull the last 28 days of Search Console data for example.com. Find pages with more than 1,000
+impressions but CTR below 2%, check their GA4 landing-page sessions and bounce rate, then give
+me 5 prioritized fixes with expected impact.
+```
+
+### GA4: find out why traffic dropped
+```text
+Compare the last 7 days vs the previous 7 days for GA4 property 123456789, broken down by channel
+and landing page. Which pages drove the biggest drop in sessions, and what changed on them?
+```
+
+### Google Ads: cut wasted spend
+```text
+Query my Google Ads account (customer 123-456-7890) for campaigns with spend above ¥500 in the
+last 14 days. List search terms with clicks > 20 and zero conversions, pause the worst ad groups,
+and draft 20 negative keywords to add.
+```
+
+### Google Ads: plan a new campaign
+```text
+Generate keyword ideas for "custom table bases" in the US, pull historical search volume,
+competition and suggested bids, then propose a campaign structure (campaign, ad groups, keywords,
+3 responsive search ads).
+```
+
+### YouTube: upload, optimize and manage comments
+```text
+Upload product-demo.mp4 to my YouTube channel with the title "How to choose a custom table base",
+add a description and tags, set the thumbnail, then reply to unanswered comments from the last
+7 days.
+```
+
+### Google Sheets: write the weekly report back
+```text
+Read range Sheet1!A1:F50 from spreadsheet 1AbCdEf... , calculate week-over-week changes, write a
+short analysis into column H, and append a summary row for this week.
+```
+
+### Tag Manager: audit and publish
+```text
+List all containers in my GTM account, find tags in container 1234567 that fire on all pages but
+have a "Conversion" trigger, rename them consistently, then publish workspace "SEO fixes" with a
+preview summary.
+```
+
+### One agent, one report, zero tab switching
+```text
+Create a weekly SEO + Ads overview: GSC clicks and top queries, GA4 sessions by channel, and
+Google Ads spend, CPC and conversions for the same 7 days. Save it as a new Google Sheet and
+give me the link.
+```
+
+Every prompt is natural language. The agent picks the right tools (gsc_query, ga4_run_report,
+google_ads_query, youtube_upload_video, sheets_update_values, gtm_list_tags ...) and brings the
+answer back — no dashboards, exports or scripts needed.
+
 ## Pricing
 
 | Plan | Price | Includes |
