@@ -2,6 +2,10 @@
 
 A remote MCP server (Streamable HTTP) that exposes Google APIs to AI agents through a single endpoint and authorization code.
 
+[Website](https://honetrue.top/?utm_source=github&utm_medium=readme&utm_campaign=hero) · [Console](https://honetrue.top/register?utm_source=github&utm_medium=readme&utm_campaign=cta) · [Tool reference](docs/tools.md)
+
+![Google MCP homepage](assets/homepage.png)
+
 ## Overview
 
 Google MCP implements the Model Context Protocol over Streamable HTTP. A client connects to one endpoint with a bearer authorization code and receives a toolset covering Google Ads, Google Analytics 4, Search Console, YouTube, Google Tag Manager, Google Drive, Google Calendar, Google Sheets, Site Verification and the connected Google account identity.

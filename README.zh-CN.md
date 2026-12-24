@@ -2,6 +2,10 @@
 
 一个远程 MCP 服务器（Streamable HTTP），通过单一端点和授权码把 Google API 提供给 AI Agent 使用。
 
+[官网](https://honetrue.top/?utm_source=github&utm_medium=readme_zh&utm_campaign=hero) · [控制台](https://honetrue.top/register?utm_source=github&utm_medium=readme_zh&utm_campaign=cta) · [工具参考](docs/tools.md)
+
+![Google MCP 官网首页](assets/homepage.png)
+
 ## 概述
 
 Google MCP 基于 Streamable HTTP 实现 Model Context Protocol。客户端使用 Bearer 授权码连接一个端点，即可获得覆盖 Google Ads、Google Analytics 4、Search Console、YouTube、Google Tag Manager、Google Drive、Google Calendar、Google Sheets、站点验证以及当前 Google 账号身份的工具体系。
