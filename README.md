@@ -4,7 +4,7 @@ A remote MCP server (Streamable HTTP) that exposes Google APIs to AI agents thro
 
 [Website](https://honetrue.top/?utm_source=github&utm_medium=readme&utm_campaign=hero) · [Console](https://honetrue.top/register?utm_source=github&utm_medium=readme&utm_campaign=cta) · [Tool reference](docs/tools.md)
 
-![Google MCP homepage](assets/homepage.png)
+![Google MCP homepage](assets/homepage-en.png)
 
 ## Overview
 
