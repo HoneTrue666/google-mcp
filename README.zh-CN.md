@@ -35,6 +35,8 @@ Google MCP 基于 Streamable HTTP 实现 Model Context Protocol。客户端使�
 | Site Verification | 5 | META/DNS/文件验证 token、查询与删除 |
 | Google 账号 | 1 | 当前连接账号身份 |
 
+合计：9 个 Google 平台共 201 个工具 + 1 个 Google 账号身份工具 = 202 个工具。
+
 完整工具清单见 [docs/tools.md](docs/tools.md)。
 
 ## 配置
@@ -48,17 +50,40 @@ openclaw mcp add google-mcp \
   --header "Authorization=Bearer gmp_你的授权码"
 ```
 
-### 通用 MCP 客户端
+### 通用 MCP 客户端（原生 Streamable HTTP）
+
+支持远程 HTTP MCP 的客户端通常只需要 `url` 和 `headers`；部分客户端需要显式写 `"type": "http"`。`"transport": "streamable-http"` 不是客户端标准配置字段，因此示例中不再使用。
 
 ```json
 {
   "mcpServers": {
     "google-mcp": {
+      "type": "http",
       "url": "https://honetrue.top/mcp",
-      "transport": "streamable-http",
       "headers": {
         "Authorization": "Bearer gmp_你的授权码"
       }
+    }
+  }
+}
+```
+
+如果客户端不接受未知字段，请去掉 `"type"`（例如只读取 `url` 和 `headers` 的 Cursor / Windsurf 配置）。
+
+### Claude Desktop
+
+Claude Desktop 需要通过本地 stdio 桥接远程 HTTP MCP：
+
+```json
+{
+  "mcpServers": {
+    "google-mcp": {
+      "command": "npx",
+      "args": [
+        "-y", "mcp-remote",
+        "https://honetrue.top/mcp",
+        "--header", "Authorization: Bearer gmp_你的授权码"
+      ]
     }
   }
 }
@@ -73,6 +98,15 @@ openclaw mcp add google-mcp \
 3. 每次 MCP 请求在 `Authorization: Bearer` 请求头中携带该授权码。
 
 授权码可在控制台中备注、撤销和轮换。重新授权同一个 Google 账号不会影响已有授权码；更换为其他 Google 账号后，旧授权码会自动失效。
+
+## 变更操作安全
+
+所有写入/删除类工具都强制两步确认：
+
+1. 不带 `confirm_token` 调用（或传 `dry_run: true`），只返回预览和一次性 `confirm_token`。
+2. 使用相同参数并附带 `confirm_token` 再次调用，才会真正执行。
+
+`confirm_token` 与工具名、账号和完整参数绑定，10 分钟后过期且只能使用一次。只读工具直接执行。管理后台还提供全局 MCP 停服开关和全局授权码撤销操作。
 
 ## 安全模型
 

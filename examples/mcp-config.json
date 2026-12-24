@@ -1,8 +1,8 @@
 {
   "mcpServers": {
     "google-mcp": {
+      "type": "http",
       "url": "https://honetrue.top/mcp",
-      "transport": "streamable-http",
       "headers": {
         "Authorization": "Bearer gmp_your_code"
       }

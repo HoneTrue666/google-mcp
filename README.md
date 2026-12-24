@@ -35,6 +35,8 @@ The server handles the Google OAuth 2.0 flow on behalf of the user. Clients do n
 | Site Verification | 5 | META/DNS/file verification tokens, list and delete |
 | Google Account | 1 | Connected account identity |
 
+Totals: 201 Google-platform tools across 9 platforms + 1 Google Account identity tool = 202 tools.
+
 The complete tool list is in [docs/tools.md](docs/tools.md).
 
 ## Configuration
@@ -48,17 +50,40 @@ openclaw mcp add google-mcp \
   --header "Authorization=Bearer gmp_your_code"
 ```
 
-### Generic MCP client
+### Generic MCP client (native Streamable HTTP)
+
+Clients with native remote HTTP MCP support usually accept `url` and `headers`; some require an explicit `"type": "http"`. The field `"transport": "streamable-http"` is not a standard client configuration field and is intentionally omitted.
 
 ```json
 {
   "mcpServers": {
     "google-mcp": {
+      "type": "http",
       "url": "https://honetrue.top/mcp",
-      "transport": "streamable-http",
       "headers": {
         "Authorization": "Bearer gmp_your_code"
       }
+    }
+  }
+}
+```
+
+Remove `"type"` if your client rejects unknown fields (for example Cursor/Windsurf style configs that only read `url` and `headers`).
+
+### Claude Desktop
+
+Claude Desktop uses a local stdio bridge for remote HTTP MCP:
+
+```json
+{
+  "mcpServers": {
+    "google-mcp": {
+      "command": "npx",
+      "args": [
+        "-y", "mcp-remote",
+        "https://honetrue.top/mcp",
+        "--header", "Authorization: Bearer gmp_your_code"
+      ]
     }
   }
 }
@@ -73,6 +98,15 @@ Additional client notes are in [docs/quickstart.md](docs/quickstart.md). A stand
 3. Send the code in the `Authorization: Bearer` header on every MCP request.
 
 Authorization codes can be labeled, revoked and rotated from the console. Re-authorizing the same Google account keeps existing codes valid; switching to a different Google account revokes previous codes.
+
+## Mutation safety
+
+All write and delete tools enforce a two-step confirmation:
+
+1. Call the tool without `confirm_token` (or with `dry_run: true`) to receive a preview and a single-use `confirm_token`.
+2. Re-call the same tool with the same arguments plus `confirm_token` to execute.
+
+`confirm_token` is bound to the tool, account and exact arguments, expires after 10 minutes and can be used once. Read-only tools run directly. The admin console also provides a global MCP pause switch and a global authorization-code revoke action.
 
 ## Security model
 

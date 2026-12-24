@@ -1,6 +1,6 @@
 # Google MCP Tools
 
-Google MCP exposes **202 MCP tools** across 10 platforms. All tools are available through the single Streamable HTTP endpoint at https://honetrue.top/mcp with one authorization code.
+Google MCP exposes **202 MCP tools**: 201 tools across 9 Google platforms plus 1 Google Account identity tool. All tools are available through the single Streamable HTTP endpoint at https://honetrue.top/mcp with one authorization code.
 
 ## Google Ads (24)
 

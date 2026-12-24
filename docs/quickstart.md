@@ -23,14 +23,14 @@ openclaw mcp add google-mcp \
   --header "Authorization=Bearer gmp_your_code"
 ```
 
-### Generic MCP client
+### Generic MCP client (native Streamable HTTP)
 
 ```json
 {
   "mcpServers": {
     "google-mcp": {
+      "type": "http",
       "url": "https://honetrue.top/mcp",
-      "transport": "streamable-http",
       "headers": {
         "Authorization": "Bearer gmp_your_code"
       }
@@ -38,6 +38,29 @@ openclaw mcp add google-mcp \
   }
 }
 ```
+
+Remove `"type"` if your client rejects unknown fields. The non-standard `"transport": "streamable-http"` field is not required.
+
+### Claude Desktop
+
+```json
+{
+  "mcpServers": {
+    "google-mcp": {
+      "command": "npx",
+      "args": [
+        "-y", "mcp-remote",
+        "https://honetrue.top/mcp",
+        "--header", "Authorization: Bearer gmp_your_code"
+      ]
+    }
+  }
+}
+```
+
+## Mutation safety
+
+Write/delete tools require two-step confirmation: call the tool without `confirm_token` (or with `dry_run: true`) to get a preview and a single-use `confirm_token`, then repeat the same call with `confirm_token` to execute. Tokens are bound to the tool, account and arguments, expire in 10 minutes, and are single-use.
 
 ## 4. Example requests
 
