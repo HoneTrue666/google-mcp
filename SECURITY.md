@@ -2,7 +2,7 @@
 
 ## Reporting a vulnerability
 
-If you discover a security issue in the Google MCP service, please email **8265118@qq.com** with:
+If you discover a security issue in the Google MCP service, please email **support@honetrue.top** with:
 
 - a description of the issue and potential impact
 - steps to reproduce (proof of concept if possible)
