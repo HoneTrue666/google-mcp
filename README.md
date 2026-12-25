@@ -1,6 +1,6 @@
-# Google MCP
+# Google MCP — Remote MCP Server for Google Ads, GA4, Search Console, YouTube, Tag Manager, Drive & PageSpeed
 
-A remote MCP server (Streamable HTTP) that exposes Google APIs to AI agents through a single endpoint and authorization code.
+A hosted remote MCP server (Streamable HTTP) that exposes Google APIs to AI agents — either through a single full-access endpoint or through 6 dedicated platform endpoints (GA4 + Search Console, YouTube, Google Ads, Google Drive + Calendar + Sheets, Google Tag Manager, PageSpeed Insights) that keep agent context small.
 
 [Website](https://honetrue.top/?utm_source=github&utm_medium=readme&utm_campaign=hero) · [Console](https://honetrue.top/register?utm_source=github&utm_medium=readme&utm_campaign=cta) · [Tool reference](docs/tools.md)
 
@@ -12,13 +12,22 @@ Google MCP implements the Model Context Protocol over Streamable HTTP. A client 
 
 The server handles the Google OAuth 2.0 flow on behalf of the user. Clients do not need their own Google Cloud project, OAuth client or API credentials.
 
-## Endpoint
+## Endpoints
 
-| Property | Value |
-|---|---|
-| URL | `https://honetrue.top/mcp` |
-| Transport | Streamable HTTP |
-| Authentication | `Authorization: Bearer gmp_...` |
+| Package | Endpoint | Tools | Landing page |
+|---|---|---|---|
+| Full access (all platforms) | `https://honetrue.top/mcp` | 207 | [honetrue.top](https://honetrue.top/) |
+| GA4 + Search Console + Site Verification | `https://honetrue.top/mcp/analytics` | 58 | [google-analytics-mcp](https://honetrue.top/google-analytics-mcp) |
+| YouTube | `https://honetrue.top/mcp/youtube` | 43 | [youtube-mcp](https://honetrue.top/youtube-mcp) |
+| Google Ads | `https://honetrue.top/mcp/google-ads` | 25 | [google-ads-mcp](https://honetrue.top/google-ads-mcp) |
+| Google Drive + Calendar + Sheets | `https://honetrue.top/mcp/google-drive` | 37 | [google-drive-mcp](https://honetrue.top/google-drive-mcp) |
+| Google Tag Manager | `https://honetrue.top/mcp/tag-manager` | 43 | [google-tag-manager-mcp](https://honetrue.top/google-tag-manager-mcp) |
+| PageSpeed Insights | `https://honetrue.top/mcp/pagespeed` | 6 | [pagespeed-insights-mcp](https://honetrue.top/pagespeed-insights-mcp) |
+
+All endpoints use Streamable HTTP and authenticate with `Authorization: Bearer gmp_...`. A platform authorization code is bound to its package and cannot call other platform endpoints. The full-access endpoint `/mcp` remains available for legacy and all-platform subscriptions.
+
+Dedicated repositories with per-platform documentation:
+[google-analytics-mcp](https://github.com/HoneTrue666/google-analytics-mcp) · [youtube-mcp](https://github.com/HoneTrue666/youtube-mcp) · [google-ads-mcp](https://github.com/HoneTrue666/google-ads-mcp) · [google-drive-mcp](https://github.com/HoneTrue666/google-drive-mcp) · [google-tag-manager-mcp](https://github.com/HoneTrue666/google-tag-manager-mcp) · [pagespeed-insights-mcp](https://github.com/HoneTrue666/pagespeed-insights-mcp)
 
 ## Supported platforms
 
@@ -33,9 +42,10 @@ The server handles the Google OAuth 2.0 flow on behalf of the user. Clients do n
 | Google Calendar | 9 | Event create/update/delete/move, quick add, calendar list, free/busy queries |
 | Google Sheets | 9 | Range read/write/append/clear, batch updates, structural edits, spreadsheet creation |
 | Site Verification | 5 | META/DNS/file verification tokens, list and delete |
+| PageSpeed Insights | 5 | URL audit (mobile/desktop), Core Web Vitals (LCP, INP, CLS, FCP, TTFB, TBT), optimization opportunities, failed audits, strategy comparison |
 | Google Account | 1 | Connected account identity |
 
-Totals: 201 Google-platform tools across 9 platforms + 1 Google Account identity tool = 202 tools.
+Totals: 206 Google-platform tools across 10 platforms + 1 Google Account identity tool = 207 tools on the full-access `/mcp` endpoint. Platform endpoints expose their package subset plus the Google Account tool: 57+1, 42+1, 24+1, 36+1, 42+1 and 5+1.
 
 The complete tool list is in [docs/tools.md](docs/tools.md).
 
@@ -48,6 +58,29 @@ openclaw mcp add google-mcp \
   --url https://honetrue.top/mcp \
   --transport streamable-http \
   --header "Authorization=Bearer gmp_your_code"
+```
+
+### Platform endpoint (example: GA4 + Search Console)
+
+```bash
+openclaw mcp add google-mcp-analytics \
+  --url https://honetrue.top/mcp/analytics \
+  --transport streamable-http \
+  --header "Authorization=Bearer gmp_your_platform_code"
+```
+
+```json
+{
+  "mcpServers": {
+    "google-mcp-analytics": {
+      "type": "http",
+      "url": "https://honetrue.top/mcp/analytics",
+      "headers": {
+        "Authorization": "Bearer gmp_your_platform_code"
+      }
+    }
+  }
+}
 ```
 
 ### Generic MCP client (native Streamable HTTP)
@@ -99,6 +132,8 @@ Additional client notes are in [docs/quickstart.md](docs/quickstart.md). A stand
 
 Authorization codes can be labeled, revoked and rotated from the console. Re-authorizing the same Google account keeps existing codes valid; switching to a different Google account revokes previous codes.
 
+For a platform endpoint: subscribe to that platform package in the member center, authorize Google on that platform page (only the scopes that platform needs are requested), then generate a platform code. Each platform keeps its own OAuth token record and code, so disconnecting or re-authorizing one platform does not affect the others. PageSpeed Insights needs no user Google authorization (server-side API key).
+
 ## Mutation safety
 
 All write and delete tools enforce a two-step confirmation:
@@ -111,7 +146,7 @@ All write and delete tools enforce a two-step confirmation:
 ## Security model
 
 - Google passwords are never collected or stored.
-- OAuth access and refresh tokens are encrypted at rest with AES-256-GCM.
+- OAuth access and refresh tokens are encrypted at rest with AES-256-GCM (one encrypted token record per platform).
 - Authorization codes are stored as SHA-256 hashes with a short prefix for display; plaintext is not retained.
 - Requests are subject to per-code rate limits and recorded in an audit log.
 - HTTP security headers include CSP, HSTS, X-Frame-Options, X-Content-Type-Options and Referrer-Policy.
@@ -134,6 +169,10 @@ Generate Google Ads keyword ideas for "custom table bases" in the US with histor
 
 ```text
 Read range Sheet1!A1:F50 from spreadsheet <id> and append a summary row.
+```
+
+```text
+Analyze https://example.com mobile performance and list the top 10 opportunities.
 ```
 
 ## Limits

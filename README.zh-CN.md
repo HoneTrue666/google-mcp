@@ -1,6 +1,6 @@
-# Google MCP
+# Google MCP — 覆盖 Google Ads、GA4、Search Console、YouTube、Tag Manager、Drive 与 PageSpeed 的远程 MCP 服务器
 
-一个远程 MCP 服务器（Streamable HTTP），通过单一端点和授权码把 Google API 提供给 AI Agent 使用。
+一个托管型远程 MCP 服务器（Streamable HTTP），把 Google API 提供给 AI Agent：既可以通过单一全量端点接入，也可以通过 6 个按平台拆分的独立端点（GA4 + Search Console、YouTube、Google Ads、Google Drive + 日历 + 表格、Google Tag Manager、PageSpeed Insights）接入，保持 Agent 上下文精简。
 
 [官网](https://honetrue.top/?utm_source=github&utm_medium=readme_zh&utm_campaign=hero) · [控制台](https://honetrue.top/register?utm_source=github&utm_medium=readme_zh&utm_campaign=cta) · [工具参考](docs/tools.md)
 
@@ -14,11 +14,19 @@ Google MCP 基于 Streamable HTTP 实现 Model Context Protocol。客户端使�
 
 ## 端点
 
-| 项目 | 值 |
-|---|---|
-| URL | `https://honetrue.top/mcp` |
-| 传输方式 | Streamable HTTP |
-| 鉴权 | `Authorization: Bearer gmp_...` |
+| 套餐 | 端点 | 工具数 | 介绍页 |
+|---|---|---|---|
+| 全平台（全量） | `https://honetrue.top/mcp` | 207 | [honetrue.top](https://honetrue.top/) |
+| GA4 + Search Console + 站点验证 | `https://honetrue.top/mcp/analytics` | 58 | [google-analytics-mcp](https://honetrue.top/google-analytics-mcp) |
+| YouTube | `https://honetrue.top/mcp/youtube` | 43 | [youtube-mcp](https://honetrue.top/youtube-mcp) |
+| Google Ads | `https://honetrue.top/mcp/google-ads` | 25 | [google-ads-mcp](https://honetrue.top/google-ads-mcp) |
+| Google Drive + 日历 + 表格 | `https://honetrue.top/mcp/google-drive` | 37 | [google-drive-mcp](https://honetrue.top/google-drive-mcp) |
+| Google Tag Manager | `https://honetrue.top/mcp/tag-manager` | 43 | [google-tag-manager-mcp](https://honetrue.top/google-tag-manager-mcp) |
+| PageSpeed Insights | `https://honetrue.top/mcp/pagespeed` | 6 | [pagespeed-insights-mcp](https://honetrue.top/pagespeed-insights-mcp) |
+
+所有端点都使用 Streamable HTTP，鉴权方式为 `Authorization: Bearer gmp_...`。平台授权码只绑定对应套餐，不能调用其他平台端点。全量端点 `/mcp` 继续为老用户和全平台订阅服务。
+
+按平台拆分的独立文档仓库：[google-analytics-mcp](https://github.com/HoneTrue666/google-analytics-mcp) · [youtube-mcp](https://github.com/HoneTrue666/youtube-mcp) · [google-ads-mcp](https://github.com/HoneTrue666/google-ads-mcp) · [google-drive-mcp](https://github.com/HoneTrue666/google-drive-mcp) · [google-tag-manager-mcp](https://github.com/HoneTrue666/google-tag-manager-mcp) · [pagespeed-insights-mcp](https://github.com/HoneTrue666/pagespeed-insights-mcp)
 
 ## 支持的平台
 
@@ -33,9 +41,10 @@ Google MCP 基于 Streamable HTTP 实现 Model Context Protocol。客户端使�
 | Google Calendar | 9 | 日程创建/修改/删除/移动、快速添加、日历列表、忙闲查询 |
 | Google Sheets | 9 | 区域读写/追加/清空、批量更新、结构编辑、新建表格 |
 | Site Verification | 5 | META/DNS/文件验证 token、查询与删除 |
+| PageSpeed Insights | 5 | URL 体检（移动端/桌面端）、Core Web Vitals（LCP、INP、CLS、FCP、TTFB、TBT）、优化机会、审计失败项、策略对比 |
 | Google 账号 | 1 | 当前连接账号身份 |
 
-合计：9 个 Google 平台共 201 个工具 + 1 个 Google 账号身份工具 = 202 个工具。
+合计：10 个 Google 平台共 206 个工具 + 1 个 Google 账号身份工具 = 全量端点 `/mcp` 共 207 个工具。各平台端点暴露对应套餐工具 + Google 账号工具：57+1、42+1、24+1、36+1、42+1、5+1。
 
 完整工具清单见 [docs/tools.md](docs/tools.md)。
 
@@ -48,6 +57,29 @@ openclaw mcp add google-mcp \
   --url https://honetrue.top/mcp \
   --transport streamable-http \
   --header "Authorization=Bearer gmp_你的授权码"
+```
+
+### 平台端点示例（GA4 + Search Console）
+
+```bash
+openclaw mcp add google-mcp-analytics \
+  --url https://honetrue.top/mcp/analytics \
+  --transport streamable-http \
+  --header "Authorization=Bearer gmp_你的平台授权码"
+```
+
+```json
+{
+  "mcpServers": {
+    "google-mcp-analytics": {
+      "type": "http",
+      "url": "https://honetrue.top/mcp/analytics",
+      "headers": {
+        "Authorization": "Bearer gmp_你的平台授权码"
+      }
+    }
+  }
+}
 ```
 
 ### 通用 MCP 客户端（原生 Streamable HTTP）
@@ -99,6 +131,8 @@ Claude Desktop 需要通过本地 stdio 桥接远程 HTTP MCP：
 
 授权码可在控制台中备注、撤销和轮换。重新授权同一个 Google 账号不会影响已有授权码；更换为其他 Google 账号后，旧授权码会自动失效。
 
+使用平台端点时：在会员中心订阅对应平台套餐 → 在该平台页面授权 Google 账号（只请求该平台所需权限）→ 生成平台授权码。每个平台独立保存自己的 OAuth 令牌和授权码，断开或重新授权一个平台不会影响其他平台。PageSpeed Insights 不需要用户 Google 授权（使用服务端 API Key）。
+
 ## 变更操作安全
 
 所有写入/删除类工具都强制两步确认：
@@ -111,7 +145,7 @@ Claude Desktop 需要通过本地 stdio 桥接远程 HTTP MCP：
 ## 安全模型
 
 - 不收集、不保存 Google 密码。
-- OAuth 访问令牌与刷新令牌使用 AES-256-GCM 加密存储。
+- OAuth 访问令牌与刷新令牌使用 AES-256-GCM 加密存储（每个平台独立加密保存）。
 - 授权码仅保存 SHA-256 哈希及用于显示的前缀，不保留明文。
 - 请求受按授权码维度的速率限制，并记录审计日志。
 - HTTP 安全响应头包括 CSP、HSTS、X-Frame-Options、X-Content-Type-Options 和 Referrer-Policy。
@@ -134,6 +168,10 @@ Claude Desktop 需要通过本地 stdio 桥接远程 HTTP MCP：
 
 ```text
 读取表格 <id> 的 Sheet1!A1:F50 区域，并追加一行汇总结果。
+```
+
+```text
+分析 https://example.com 移动端性能并列出前 10 个优化机会。
 ```
 
 ## 限制

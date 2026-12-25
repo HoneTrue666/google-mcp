@@ -1,6 +1,20 @@
 # Google MCP Tools
 
-Google MCP exposes **202 MCP tools**: 201 tools across 9 Google platforms plus 1 Google Account identity tool. All tools are available through the single Streamable HTTP endpoint at https://honetrue.top/mcp with one authorization code.
+Google MCP exposes **207 MCP tools**: 206 tools across 10 Google platforms plus 1 Google Account identity tool.
+
+All 207 tools are available through the full-access Streamable HTTP endpoint at https://honetrue.top/mcp with one authorization code. Platform packages expose a scoped subset (plus the Google Account tool) on dedicated endpoints:
+
+| Endpoint | Tools | Sections |
+|---|---|---|
+| `/mcp` (full access) | 207 | all sections below |
+| `/mcp/analytics` | 58 | Google Analytics 4, Search Console, Site Verification, Google Account |
+| `/mcp/youtube` | 43 | YouTube, Google Account |
+| `/mcp/google-ads` | 25 | Google Ads, Google Account |
+| `/mcp/google-drive` | 37 | Google Drive, Google Calendar, Google Sheets, Google Account |
+| `/mcp/tag-manager` | 43 | Google Tag Manager, Google Account |
+| `/mcp/pagespeed` | 6 | PageSpeed Insights, Google Account |
+
+A platform authorization code is bound to its package and cannot call other platform endpoints.
 
 ## Google Ads (24)
 
@@ -233,3 +247,11 @@ Google MCP exposes **202 MCP tools**: 201 tools across 9 Google platforms plus 1
 ## Google Account (1)
 
 - `google_account_profile`
+
+## PageSpeed Insights (5)
+
+- `pagespeed_analyze_url`
+- `pagespeed_audit_failures`
+- `pagespeed_compare_strategies`
+- `pagespeed_core_web_vitals`
+- `pagespeed_opportunities`
